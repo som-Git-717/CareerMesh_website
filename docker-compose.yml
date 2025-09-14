@@ -1,0 +1,31 @@
+version: "3.9"
+services:
+  mongo:
+    image: mongo:6
+    # no host port mapping to avoid conflicts; reachable as "mongo:27017" inside compose
+    volumes:
+      - mongo_data:/data/db
+  redis:
+    image: redis:7
+    ports: ["6379:6379"]
+  # ML service is optional and its Dockerfile defers installs; leave commented or start later
+  # ml:
+  #   build:
+  #     context: ./ml-service
+  #     dockerfile: Dockerfile
+  #   ports: ["8000:8000"]
+  api:
+    build:
+      context: ./backend/Tescra.Api
+      dockerfile: Dockerfile
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+      - Database__ConnectionString=mongodb://mongo:27017
+      - Database__DatabaseName=tescra
+      - Redis__ConnectionString=redis:6379
+      - Jwt__SigningKey=dev-change-this
+      - MlService__BaseUrl=
+    ports: ["5000:8080"]
+    depends_on: [mongo, redis]
+volumes:
+  mongo_data: {}

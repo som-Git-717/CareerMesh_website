@@ -1,0 +1,11 @@
+**/bin
+**/obj
+**/.vs
+**/.vscode
+**/*.user
+**/*.suo
+**/*.swp
+**/*.DS_Store
+**/node_modules
+**/dist
+**/build
