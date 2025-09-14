@@ -58,7 +58,3 @@ ML Service
   - pip install -r ml-service/requirements.txt
   - python -m spacy download en_core_web_sm
 
-Asks/Approvals
-- Per your instruction: I will not install anything without asking first.
-- If you want, I can: install .NET packages, run Docker containers, or set up the ML service — just say which you approve.
-
